@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى ملكة قلبي نيهاد 👑</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --royal-maroon: #4a0404;
+            --gold: #d4af37;
+            --glass: rgba(255, 255, 255, 0.92);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #000;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Cairo', sans-serif;
+            overflow: hidden;
+            background-image: radial-gradient(circle at center, #2c0404 0%, #000 100%);
+        }
+
+        #particles { position: fixed; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+        .main-card {
+            width: 450px;
+            max-width: 95%;
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            border-radius: 50px;
+            padding: 30px;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.25);
+            border: 2.5px solid var(--gold);
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .img-container {
+            width: 100%;
+            height: 280px;
+            border-radius: 35px;
+            overflow: hidden;
+            border: 4px solid #fff;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        img { width: 100%; height: 100%; object-fit: cover; }
+
+        h2 { color: var(--royal-maroon); font-size: 19px; margin-bottom: 20px; font-weight: 900; line-height: 1.5; }
+
+        .btn-luxury {
+            background: linear-gradient(45deg, var(--royal-maroon), #800000);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 22px;
+            width: 100%;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .btn-luxury:hover { transform: scale(1.03); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5); }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--royal-maroon);
+            border: 2.5px solid var(--royal-maroon);
+            margin-bottom: 10px;
+            padding: 14px;
+            border-radius: 20px;
+            width: 100%;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .step { display: none; }
+        .active { display: block; animation: fadeIn 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+        .heart { position: absolute; color: var(--gold); animation: floatUp 4s linear forwards; }
+        @keyframes floatUp { to { transform: translateY(-100vh) rotate(360deg); opacity: 0; } }
+
+        .pass-input {
+            width: 100%; padding: 16px; border-radius: 20px; border: 2px solid #ddd;
+            text-align: center; margin-bottom: 15px; font-size: 16px; outline: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles"></div>
+
+    <div class="main-card">
+        <div id="step1" class="step active">
+            <div class="img-container"><img src="file:///storage/emulated/0/Pictures/100PINT/Pins/9ff1c84a48ba54149400a0a0c9a74879.jpg"></div>
+            <h2>أهلاً يا قطعة من قلبي نيهاد.. 👑<br>ادخلي كلمة سر قلبي:</h2>
+            <input type="password" id="passInput" class="pass-input" placeholder="كلمة السر الخاصة بنا">
+            <button class="btn-luxury" onclick="checkPass()">دخول لعالمنا ✨</button>
+        </div>
+
+        <div id="step2" class="step">
+            <div class="img-container"><img src="file:///storage/emulated/0/Pictures/100PINT/Pins/49eb0693e81caa79e01a928e530dd019.jpg"></div>
+            <h2>سؤال مصيري.. هل تحبين بدر؟ 🥺</h2>
+            <button class="btn-luxury" onclick="next(3)">نحبو ونموت عليه ❤️</button>
+            <button class="btn-outline" onclick="alert('ماكاش منها! عاودي خيري هههه')">لا (مستحيل)</button>
+        </div>
+
+        <div id="step3" class="step">
+            <div class="img-container"><img src="file:///storage/emulated/0/Pictures/100PINT/Pins/9e0269c48ea27eb42c099ae121f80e92.jpg"></div>
+            <h2>واش هي الحاجة اللي تذوبك في بدر؟ 🤔</h2>
+            <button class="btn-outline" onclick="next(4)">عيونو ورموشو 😍</button>
+            <button class="btn-outline" onclick="next(4)">حنيتو وطيبتو 💪</button>
+            <button class="btn-outline" onclick="next(4)">كلو على بعضو يهبل 🧸</button>
+        </div>
+
+        <div id="step4" class="step">
+            <div class="img-container"><img src="file:///storage/emulated/0/Pictures/100PINT/Pins/d7e2c2576131eda7ca73a8599f48d29a.jpg"></div>
+            <h2>لو طلب منك بدر نعيشو في قصر وحدنا؟ 🏰</h2>
+            <button class="btn-luxury" onclick="next(5)">معاك وين تروح نروح!</button>
+        </div>
+
+        <div id="step5" class="step">
+            <div class="img-container"><img src="file:///storage/emulated/0/Pictures/100PINT/Pins/646823abad042f6998122737cc9bc589.jpg"></div>
+            <h2>لو كان بيدي نهديك الدنيا كاملة، هل تكفيكِ؟ 🌎</h2>
+            <button class="btn-luxury" onclick="next(6)">أنت دنيتي وما نحتاج والو غيرك ❤️</button>
+        </div>
+
+        <div id="step6" class="step">
+            <div class="img-container"><img src="file:///storage/emulated/0/Pictures/100PINT/Pins/d7d78890276e8cfdd19dfd6979ce9ede.jpg"></div>
+            <h2>واش هي الحاجة اللي تخليك تحسي بالأمان مع بدر؟ 🤗</h2>
+            <button class="btn-outline" onclick="next(7)">كي نكون معاك ننسى العالم 🧸</button>
+            <button class="btn-outline" onclick="next(7)">صوتك هو اللي يريحني 😍</button>
+        </div>
+
+        <div id="step7" class="step">
+            <div class="img-container"><img src="file:///storage/emulated/0/Pictures/100PINT/Pins/86033d1f8f338d64545ad690313f4662.jpg"></div>
+            <h2>تخيلي غدوة نكونو في دارنا.. واش طيبيلي عشاء؟ 😂</h2>
+            <button class="btn-luxury" onclick="next(8)">أحلى عشاء رومانسي من يدي 🕯️</button>
+        </div>
+
+        <div id="step8" class="step">
+            <div class="img-container"><img src="file:///storage/emulated/0/Pictures/100PINT/Pins/65c35980b88d0d316640b74a9395eaf7.jpg"></div>
+            <h2>تحبي نبقاو دايماً مهابل هكذا ونضحكو؟ 🤪</h2>
+            <button class="btn-luxury" onclick="next(9)">الهبال معاك هو أحلى حاجة! ❤️</button>
+        </div>
+
+        <div id="step9" class="step">
+            <div class="img-container"><img src="file:///storage/emulated/0/Pictures/100PINT/Pins/20e798f41e6f4484a1486701726d1363.jpg"></div>
+            <h2>أوعديني نبقاو يد في يد مهما صرا؟ 💍</h2>
+            <button class="btn-luxury" onclick="next(10)">نعدك يا سندي وراجلي ∞</button>
+        </div>
+
+        <div id="step10" class="step">
+            <div class="img-container"><img src="file:///storage/emulated/0/Pictures/100PINT/Pins/93b29ec19904bae11a5f7fff1d522bbc.jpg"></div>
+            <h2>لو عاد بنا الزمن لليوم اللي عرفتك فيه؟ ✨</h2>
+            <button class="btn-luxury" onclick="next(11)">نختارك أنت ألف مرة ومرة</button>
+        </div>
+
+        <div id="step11" class="step">
+            <h2 style="font-family: 'Dancing Script'; font-size: 32px; margin-top: 20px;">أحبك يا نيهاد ❤️</h2>
+            <p style="margin-bottom: 25px; color: #555;">أنتِ أجمل صدفة في حياتي.. بدر ينتظرك الآن!</p>
+            <button class="btn-luxury" onclick="openInsta()">ارسال رسالة حب (فتح التطبيق) 💌</button>
+        </div>
+    </div>
+
+    <script>
+        function checkPass() {
+            if(document.getElementById('passInput').value === "بدر ونهاد") { next(2); }
+            else { alert("كلمة السر خاطئة يا أميرتي! 🤨"); }
+        }
+
+        function next(n) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + n).classList.add('active');
+            spawnHearts();
+        }
+
+        function spawnHearts() {
+            for(let i=0; i<8; i++) {
+                const h = document.createElement('div');
+                h.innerHTML = '❤️'; h.className = 'heart';
+                h.style.left = Math.random() * 100 + 'vw';
+                h.style.top = '100vh';
+                h.style.fontSize = (Math.random() * 20 + 12) + 'px';
+                h.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.getElementById('particles').appendChild(h);
+                setTimeout(() => h.remove(), 4000);
+            }
+        }
+
+        function openInsta() {
+            const igApp = "instagram://user?username=badrou_042007";
+            const igWeb = "https://www.instagram.com/badrou_042007/";
+            window.location.href = igApp;
+            setTimeout(() => { window.location.href = igWeb; }, 1500);
+        }
+    </script>
+</body>
+</html>
